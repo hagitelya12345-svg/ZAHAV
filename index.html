@@ -1,4 +1,4 @@
-	<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -58,7 +58,7 @@
   <!-- מעטפת אפליקציית מובייל -->
   <div class="w-full max-w-[430px] min-h-screen bg-cream shadow-xl flex flex-col relative overflow-hidden">
 
-    <!-- סרגל עליון + התקדמות (מוצג ממסך 1 עד 6) -->
+    <!-- סרגל עליון + התקדמות (מוצג ממסך 1 עד 7) -->
     <header id="app-header" class="hidden px-5 pt-4 pb-3 bg-cream border-b border-gray-200/70 sticky top-0 z-10">
       <div class="flex items-center justify-between mb-3">
         <button onclick="prevScreen()" class="text-forest font-semibold text-base flex items-center gap-1 py-1 px-2 rounded-lg active:bg-forest/10">
@@ -66,10 +66,10 @@
           <span>חזרה</span>
         </button>
         <div class="text-forest font-bold text-lg">רגעי זהב</div>
-        <div id="step-indicator" class="text-sm font-medium text-gray-500">1 / 6</div>
+        <div id="step-indicator" class="text-sm font-medium text-gray-500">1 / 7</div>
       </div>
       <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-        <div id="progress-bar" class="h-full bg-terracotta transition-all duration-300 rounded-full" style="width: 16.6%;"></div>
+        <div id="progress-bar" class="h-full bg-terracotta transition-all duration-300 rounded-full" style="width: 14.3%;"></div>
       </div>
     </header>
 
@@ -119,7 +119,7 @@
             </div>
 
             <div>
-              <label class="block text-base font-bold text-gray-800 mb-2">שנת לידה</label>
+              <label class="block text-base font-bold text-gray-800 mb-2">שנת לידה *</label>
               <input id="birthYear" type="number" inputmode="numeric" min="1910" max="2020" placeholder="לדוגמה: 1952" class="w-full p-4 text-lg rounded-xl border-2 border-gray-300 bg-white focus:border-forest focus:outline-none" />
             </div>
           </div>
@@ -138,7 +138,7 @@
 
           <div class="space-y-6">
             <div>
-              <label class="block text-base font-bold text-gray-800 mb-3">מגדר</label>
+              <label class="block text-base font-bold text-gray-800 mb-3">מגדר *</label>
               <div class="grid grid-cols-2 gap-3">
                 <label class="option-card cursor-pointer">
                   <input type="radio" name="gender" value="אישה" class="hidden" />
@@ -175,7 +175,7 @@
           </div>
         </div>
 
-        <button onclick="nextScreen()" class="w-full bg-forest hover:bg-forest-dark text-white font-bold text-xl py-4 rounded-2xl shadow-md mt-8">
+        <button onclick="validateAndNext(2)" class="w-full bg-forest hover:bg-forest-dark text-white font-bold text-xl py-4 rounded-2xl shadow-md mt-8">
           המשך ←
         </button>
       </section>
@@ -183,7 +183,7 @@
       <!-- מסך 3: ניידות ונגישות -->
       <section id="screen-3" class="screen flex-1 justify-between">
         <div>
-          <h2 class="text-2xl font-extrabold text-forest mb-2">ניידות והגעה למפגשים</h2>
+          <h2 class="text-2xl font-extrabold text-forest mb-2">ניידות והגעה למפגשים *</h2>
           <p class="text-gray-600 text-base mb-6">נשמח להתאים את המקום והנגישות כך שיהיה לכם הכי נוח.</p>
 
           <div class="space-y-3">
@@ -218,7 +218,7 @@
           </div>
         </div>
 
-        <button onclick="nextScreen()" class="w-full bg-forest hover:bg-forest-dark text-white font-bold text-xl py-4 rounded-2xl shadow-md mt-8">
+        <button onclick="validateAndNext(3)" class="w-full bg-forest hover:bg-forest-dark text-white font-bold text-xl py-4 rounded-2xl shadow-md mt-8">
           המשך ←
         </button>
       </section>
@@ -333,7 +333,7 @@
         </button>
       </section>
 
-      <!-- מסך 6: זמינות ושליחה -->
+      <!-- מסך 6: זמינות -->
       <section id="screen-6" class="screen flex-1 justify-between">
         <div>
           <h2 class="text-2xl font-extrabold text-forest mb-2">מתי הכי נוח לכם?</h2>
@@ -378,13 +378,30 @@
           </div>
         </div>
 
+        <button onclick="nextScreen()" class="w-full bg-forest hover:bg-forest-dark text-white font-bold text-xl py-4 rounded-2xl shadow-md mt-8">
+          המשך ←
+        </button>
+      </section>
+
+      <!-- מסך 7: עוד דברים שחשוב לי שתדעו (לא חובה) + שליחה -->
+      <section id="screen-7" class="screen flex-1 justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-2xl">💌</span>
+            <h2 class="text-2xl font-extrabold text-forest">עוד דברים שחשוב לי שתדעו</h2>
+          </div>
+          <p class="text-gray-600 text-base mb-6">לא חובה — אם יש בקשה, סיפור, צורך מיוחד או כל דבר אחר שתרצו לשתף.</p>
+
+          <textarea id="extraNotes" rows="6" placeholder="כתבו כאן בחופשיות..." class="w-full p-4 text-lg rounded-xl border-2 border-gray-300 bg-white focus:border-forest focus:outline-none"></textarea>
+        </div>
+
         <button id="submit-btn" onclick="submitForm()" class="w-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xl py-4 rounded-2xl shadow-md mt-8 transition">
           שליחת הרשמה ✓
         </button>
       </section>
 
-      <!-- מסך 7: תודה וסיום -->
-      <section id="screen-7" class="screen flex-1 justify-center items-center text-center py-8">
+      <!-- מסך 8: תודה וסיום -->
+      <section id="screen-8" class="screen flex-1 justify-center items-center text-center py-8">
         <div class="w-20 h-20 rounded-full bg-forest/10 text-forest flex items-center justify-center text-4xl font-bold mb-5">
           ✓
         </div>
@@ -411,7 +428,7 @@
     const STORAGE_KEY = "zahav_registrations_v1";
 
     let currentScreen = 0;
-    const totalSteps = 6;
+    const totalSteps = 7;
 
     function showScreen(index) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -419,7 +436,7 @@
       currentScreen = index;
 
       const header = document.getElementById('app-header');
-      if (index === 0 || index === 7) {
+      if (index === 0 || index === 8) {
         header.classList.add('hidden');
       } else {
         header.classList.remove('hidden');
@@ -430,7 +447,7 @@
     }
 
     function nextScreen() {
-      if (currentScreen < 7) showScreen(currentScreen + 1);
+      if (currentScreen < 8) showScreen(currentScreen + 1);
     }
 
     function prevScreen() {
@@ -442,12 +459,26 @@
         const name = document.getElementById('fullName').value.trim();
         const phone = document.getElementById('phone').value.trim();
         const birthYear = document.getElementById('birthYear').value.trim();
-        if (!name || !phone) {
-          alert('נא למלא שם מלא ומספר טלפון כדי שנוכל ליצור איתכם קשר.');
+        if (!name || !phone || !birthYear) {
+          alert('נא למלא שם מלא, מספר טלפון ושנת לידה כדי להמשיך.');
           return;
         }
-        if (birthYear && (!/^\d{4}$/.test(birthYear) || Number(birthYear) < 1910 || Number(birthYear) > 2020)) {
+        if (!/^\d{4}$/.test(birthYear) || Number(birthYear) < 1910 || Number(birthYear) > 2020) {
           alert('נא להזין שנת לידה תקינה בת 4 ספרות (לדוגמה: 1952).');
+          return;
+        }
+      }
+      if (step === 2) {
+        const genderEl = document.querySelector('input[name="gender"]:checked');
+        if (!genderEl) {
+          alert('נא לבחור מגדר (אישה או גבר) כדי להמשיך.');
+          return;
+        }
+      }
+      if (step === 3) {
+        const mobilityEl = document.querySelector('input[name="mobility"]:checked');
+        if (!mobilityEl) {
+          alert('נא לבחור אפשרות ניידות והגעה למפגשים כדי להמשיך.');
           return;
         }
       }
@@ -476,7 +507,7 @@
         alert('אין עדיין הרשמות שמורות בדפדפן.');
         return;
       }
-      const headers = ['submittedAt', 'fullName', 'phone', 'birthYear', 'gender', 'address', 'mobility', 'social', 'dietary', 'availability'];
+      const headers = ['submittedAt', 'fullName', 'phone', 'birthYear', 'gender', 'address', 'mobility', 'social', 'dietary', 'availability', 'extraNotes'];
       const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
       const lines = [
         headers.join(','),
@@ -492,12 +523,21 @@
     }
 
     async function submitForm() {
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const birthYear = document.getElementById('birthYear').value.trim();
+      const genderEl = document.querySelector('input[name="gender"]:checked');
+      const mobilityEl = document.querySelector('input[name="mobility"]:checked');
+
+      if (!name || !phone || !birthYear || !genderEl || !mobilityEl) {
+        alert('יש להשלים את שדות החובה: שם מלא, טלפון, שנת לידה, מגדר וניידות.');
+        return;
+      }
+
       const btn = document.getElementById('submit-btn');
       btn.disabled = true;
       btn.textContent = 'שולח פרטים...';
 
-      const genderEl = document.querySelector('input[name="gender"]:checked');
-      const mobilityEl = document.querySelector('input[name="mobility"]:checked');
       const socialList = getCheckedValues('social');
       const socialNotes = document.getElementById('socialNotes').value.trim();
       const dietaryList = getCheckedValues('dietary');
@@ -505,15 +545,16 @@
 
       const payload = {
         submittedAt: new Date().toISOString(),
-        fullName: document.getElementById('fullName').value.trim(),
-        phone: document.getElementById('phone').value.trim(),
-        birthYear: document.getElementById('birthYear').value.trim(),
-        gender: genderEl ? genderEl.value : '',
+        fullName: name,
+        phone: phone,
+        birthYear: birthYear,
+        gender: genderEl.value,
         address: document.getElementById('address').value.trim(),
-        mobility: mobilityEl ? mobilityEl.value : '',
+        mobility: mobilityEl.value,
         social: [socialList, socialNotes].filter(Boolean).join(' | '),
         dietary: [dietaryList, dietaryNotes].filter(Boolean).join(' | '),
-        availability: getCheckedValues('availability')
+        availability: getCheckedValues('availability'),
+        extraNotes: document.getElementById('extraNotes').value.trim()
       };
 
       saveLocalBackup(payload);
@@ -528,10 +569,10 @@
           body: JSON.stringify(payload)
         });
         statusEl.innerHTML = 'הפרטים שלכם נקלטו בהצלחה במאגר של <strong>רגעי זהב</strong>.<br />ניצור איתכם קשר בהקדם ונעדכן על המפגשים הקרובים!';
-        showScreen(7);
+        showScreen(8);
       } catch (err) {
         statusEl.innerHTML = 'הפרטים נשמרו לגיבוי מקומי במכשיר, אך הייתה תקלה בשליחה ל-Google Sheets. נסו שוב בעוד רגע.';
-        showScreen(7);
+        showScreen(8);
       } finally {
         btn.disabled = false;
         btn.textContent = 'שליחת הרשמה ✓';
