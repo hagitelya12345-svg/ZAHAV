@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+	<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -79,7 +79,6 @@
       <!-- מסך 0: מסך פתיחה -->
       <section id="screen-0" class="screen active flex-1 justify-between text-center py-2">
         <div>
-          <!-- לוגו עליון: אייקון הסבא והסבתא -->
           <div class="mb-2 flex justify-center">
             <img src="seniors-icon.jpeg" alt="סמל רגעי זהב" class="w-20 h-20 rounded-full object-cover shadow-sm border border-gray-100" />
           </div>
@@ -94,7 +93,7 @@
         </div>
 
         <div class="mt-6">
-          <img src="four-people.jpg" alt="איור קהילת רגעי זהב" class="w-full max-w-[270px] mx-auto block mix-blend-multiply mb-4" />
+          <img src="four-people.jpeg" alt="איור קהילת רגעי זהב" class="w-full max-w-[270px] mx-auto block mix-blend-multiply mb-4" />
           <button onclick="nextScreen()" class="w-full bg-terracotta hover:bg-terracotta-dark active:scale-[0.98] text-white font-bold text-xl py-4 rounded-2xl shadow-md transition">
             בואו נתחיל ←
           </button>
@@ -120,8 +119,8 @@
             </div>
 
             <div>
-              <label class="block text-base font-bold text-gray-800 mb-2">תאריך לידה</label>
-              <input id="dob" type="date" class="w-full p-4 text-lg rounded-xl border-2 border-gray-300 bg-white focus:border-forest focus:outline-none" />
+              <label class="block text-base font-bold text-gray-800 mb-2">שנת לידה</label>
+              <input id="birthYear" type="number" inputmode="numeric" min="1910" max="2020" placeholder="לדוגמה: 1952" class="w-full p-4 text-lg rounded-xl border-2 border-gray-300 bg-white focus:border-forest focus:outline-none" />
             </div>
           </div>
         </div>
@@ -143,11 +142,28 @@
               <div class="grid grid-cols-2 gap-3">
                 <label class="option-card cursor-pointer">
                   <input type="radio" name="gender" value="אישה" class="hidden" />
-                  <div class="p-4 text-center text-lg rounded-xl border-2 border-gray-300 bg-white transition">אישה</div>
+                  <div class="p-4 text-center text-lg rounded-xl border-2 border-gray-300 bg-white transition flex flex-col items-center gap-2">
+                    <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <circle cx="32" cy="32" r="30" fill="#FDF1EB" />
+                      <circle cx="32" cy="24" r="10" fill="#E06D3B" />
+                      <path d="M17 52c1.5-10 7.8-15 15-15s13.5 5 15 15" fill="#1B6B50" />
+                      <path d="M23 23c1.5-6 6-9 9-9s7.5 3 9 9" stroke="#5C4033" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                    <span>אישה</span>
+                  </div>
                 </label>
+
                 <label class="option-card cursor-pointer">
                   <input type="radio" name="gender" value="גבר" class="hidden" />
-                  <div class="p-4 text-center text-lg rounded-xl border-2 border-gray-300 bg-white transition">גבר</div>
+                  <div class="p-4 text-center text-lg rounded-xl border-2 border-gray-300 bg-white transition flex flex-col items-center gap-2">
+                    <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <circle cx="32" cy="32" r="30" fill="#EEF6F3" />
+                      <circle cx="32" cy="24" r="10" fill="#D99B66" />
+                      <path d="M17 52c1.5-9.5 7.8-14.5 15-14.5S45.5 42.5 47 52" fill="#14523D" />
+                      <path d="M22 20h20" stroke="#4B5563" stroke-width="3.5" stroke-linecap="round" />
+                    </svg>
+                    <span>גבר</span>
+                  </div>
                 </label>
               </div>
             </div>
@@ -173,19 +189,31 @@
           <div class="space-y-3">
             <label class="option-card cursor-pointer block">
               <input type="radio" name="mobility" value="עצמאי/ת לחלוטין" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">עצמאי/ת לחלוטין (מגיע/ה לבד)</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF6F3] text-forest flex items-center justify-center text-xl">🌿</span>
+                <span>עצמאי/ת לחלוטין (מגיע/ה לבד)</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="radio" name="mobility" value="נעזר/ת במקל או הליכון" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">נעזר/ת במקל או הליכון</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] text-terracotta flex items-center justify-center text-xl">🦯</span>
+                <span>נעזר/ת במקל או הליכון</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="radio" name="mobility" value="מתנייד/ת בכיסא גלגלים" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">מתנייד/ת בכיסא גלגלים</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF6F3] text-forest flex items-center justify-center text-xl">♿</span>
+                <span>מתנייד/ת בכיסא גלגלים</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="radio" name="mobility" value="אשמח לעזרה בהסעה" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">אשמח לעזרה בהסעה / ליווי</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] text-terracotta flex items-center justify-center text-xl">🚗</span>
+                <span>אשמח לעזרה בהסעה / ליווי</span>
+              </div>
             </label>
           </div>
         </div>
@@ -201,27 +229,47 @@
           <h2 class="text-2xl font-extrabold text-forest mb-2">מה ישמח אתכם?</h2>
           <p class="text-gray-600 text-base mb-6">אפשר לבחור כמה אפשרויות שמתאימות לכם.</p>
 
-          <div class="space-y-3">
+          <div class="space-y-3 mb-5">
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="social" value="קפה ושיחה" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">☕ מפגשי קפה ושיחה</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] flex items-center justify-center text-xl">☕</span>
+                <span>מפגשי קפה ושיחה</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="social" value="הרצאות והעשרה" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">🎤 הרצאות והעשרה</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF6F3] flex items-center justify-center text-xl">🎤</span>
+                <span>הרצאות והעשרה</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="social" value="סדנאות ויצירה" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">🎨 סדנאות ויצירה</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] flex items-center justify-center text-xl">🎨</span>
+                <span>סדנאות ויצירה</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="social" value="תנועה והליכות" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">🚶 תנועה קלה והליכות</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF6F3] flex items-center justify-center text-xl">🚶</span>
+                <span>תנועה קלה והליכות</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="social" value="מפגשי מוזיקה ושירה" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">🎶 מוזיקה, שירה וערבי תרבות</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] flex items-center justify-center text-xl">🎶</span>
+                <span>מוזיקה, שירה וערבי תרבות</span>
+              </div>
             </label>
+          </div>
+
+          <div>
+            <label class="block text-base font-bold text-gray-800 mb-2">יש משהו נוסף שישמח אתכם?</label>
+            <textarea id="socialNotes" rows="2" placeholder="למשל: משחקי קלפים, טיולים קצרים, היסטוריה..." class="w-full p-4 text-lg rounded-xl border-2 border-gray-300 bg-white focus:border-forest focus:outline-none"></textarea>
           </div>
         </div>
 
@@ -239,23 +287,38 @@
           <div class="space-y-3 mb-5">
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="dietary" value="ללא הגבלות" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">ללא הגבלות מיוחדות</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF6F3] flex items-center justify-center text-xl">🥐</span>
+                <span>ללא הגבלות מיוחדות</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="dietary" value="ללא סוכר" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">ללא סוכר / מופחת סוכר</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] flex items-center justify-center text-xl">🫖</span>
+                <span>ללא סוכר / מופחת סוכר</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="dietary" value="ללא גלוטן" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">ללא גלוטן</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF6F3] flex items-center justify-center text-xl">🌾</span>
+                <span>ללא גלוטן</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="dietary" value="צמחוני / טבעוני" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">צמחוני / טבעוני</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] flex items-center justify-center text-xl">🥗</span>
+                <span>צמחוני / טבעוני</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="dietary" value="כשרות מהדרין" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">חשוב לי כשרות מהדרין</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF6F3] flex items-center justify-center text-xl">✨</span>
+                <span>חשוב לי כשרות מהדרין</span>
+              </div>
             </label>
           </div>
 
@@ -279,23 +342,38 @@
           <div class="space-y-3">
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="availability" value="בוקר" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">☀️ שעות הבוקר</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] flex items-center justify-center text-xl">☀️</span>
+                <span>שעות הבוקר</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="availability" value="צהריים" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">🌤️ שעות הצהריים</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF6F3] flex items-center justify-center text-xl">🌤️</span>
+                <span>שעות הצהריים</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="availability" value="אחר הצהריים" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">🌇 אחר הצהריים</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] flex items-center justify-center text-xl">🌇</span>
+                <span>אחר הצהריים</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="availability" value="ערב" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">🌙 שעות הערב</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF6F3] flex items-center justify-center text-xl">🌙</span>
+                <span>שעות הערב</span>
+              </div>
             </label>
             <label class="option-card cursor-pointer block">
               <input type="checkbox" name="availability" value="גמיש/ה" class="hidden" />
-              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition">✨ גמיש/ה בכל שעה</div>
+              <div class="p-4 text-lg rounded-xl border-2 border-gray-300 bg-white transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#FDF1EB] flex items-center justify-center text-xl">💛</span>
+                <span>גמיש/ה בכל שעה</span>
+              </div>
             </label>
           </div>
         </div>
@@ -311,21 +389,26 @@
           ✓
         </div>
         <h2 class="text-3xl font-extrabold text-forest mb-3">איזה כיף שהצטרפתם!</h2>
-        <p class="text-lg text-gray-700 leading-relaxed mb-8 px-2">
+        <p id="sync-status" class="text-lg text-gray-700 leading-relaxed mb-6 px-2">
           הפרטים שלכם נקלטו בהצלחה במאגר של <strong>רגעי זהב</strong>.<br />
           ניצור איתכם קשר בהקדם ונעדכן על המפגשים הקרובים!
         </p>
-        <button onclick="resetForm()" class="w-full bg-forest hover:bg-forest-dark text-white font-bold text-lg py-4 rounded-2xl shadow-md">
-          חזרה למסך הראשי
-        </button>
+        <div class="w-full space-y-3">
+          <button onclick="downloadSubmissionsCsv()" class="w-full bg-white hover:bg-gray-50 text-forest border-2 border-forest font-bold text-base py-3.5 rounded-2xl transition">
+            הורדת גיבוי הרשמות (CSV)
+          </button>
+          <button onclick="resetForm()" class="w-full bg-forest hover:bg-forest-dark text-white font-bold text-lg py-4 rounded-2xl shadow-md">
+            חזרה למסך הראשי
+          </button>
+        </div>
       </section>
 
     </main>
   </div>
 
   <script>
-    // הדביקי כאן את כתובת ה-Web App של Google Apps Script (מסתיימת ב-/exec)
-    const GOOGLE_SCRIPT_URL = "הדביקי_כאן_את_הקישור";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwQfO325MxjIb5dlFtqNgO1mvPrXYhTCR6E3dfvA091aAFpYstJk0ZD4f27yDjR-I/exec";
+    const STORAGE_KEY = "zahav_registrations_v1";
 
     let currentScreen = 0;
     const totalSteps = 6;
@@ -358,8 +441,13 @@
       if (step === 1) {
         const name = document.getElementById('fullName').value.trim();
         const phone = document.getElementById('phone').value.trim();
+        const birthYear = document.getElementById('birthYear').value.trim();
         if (!name || !phone) {
           alert('נא למלא שם מלא ומספר טלפון כדי שנוכל ליצור איתכם קשר.');
+          return;
+        }
+        if (birthYear && (!/^\d{4}$/.test(birthYear) || Number(birthYear) < 1910 || Number(birthYear) > 2020)) {
+          alert('נא להזין שנת לידה תקינה בת 4 ספרות (לדוגמה: 1952).');
           return;
         }
       }
@@ -372,6 +460,37 @@
         .join(', ');
     }
 
+    function saveLocalBackup(payload) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        existing.push(payload);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+      } catch (e) {
+        // התעלמות משגיאת אחסון מקומי במצבים מוגבלים
+      }
+    }
+
+    function downloadSubmissionsCsv() {
+      const rows = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (!rows.length) {
+        alert('אין עדיין הרשמות שמורות בדפדפן.');
+        return;
+      }
+      const headers = ['submittedAt', 'fullName', 'phone', 'birthYear', 'gender', 'address', 'mobility', 'social', 'dietary', 'availability'];
+      const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const lines = [
+        headers.join(','),
+        ...rows.map(r => headers.map(h => escapeCsv(r[h])).join(','))
+      ];
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'zahav-registrations.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
     async function submitForm() {
       const btn = document.getElementById('submit-btn');
       btn.disabled = true;
@@ -379,29 +498,27 @@
 
       const genderEl = document.querySelector('input[name="gender"]:checked');
       const mobilityEl = document.querySelector('input[name="mobility"]:checked');
+      const socialList = getCheckedValues('social');
+      const socialNotes = document.getElementById('socialNotes').value.trim();
       const dietaryList = getCheckedValues('dietary');
       const dietaryNotes = document.getElementById('dietaryNotes').value.trim();
 
       const payload = {
+        submittedAt: new Date().toISOString(),
         fullName: document.getElementById('fullName').value.trim(),
         phone: document.getElementById('phone').value.trim(),
-        dob: document.getElementById('dob').value,
+        birthYear: document.getElementById('birthYear').value.trim(),
         gender: genderEl ? genderEl.value : '',
         address: document.getElementById('address').value.trim(),
         mobility: mobilityEl ? mobilityEl.value : '',
-        social: getCheckedValues('social'),
+        social: [socialList, socialNotes].filter(Boolean).join(' | '),
         dietary: [dietaryList, dietaryNotes].filter(Boolean).join(' | '),
         availability: getCheckedValues('availability')
       };
 
-      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "הדביקי_כאן_את_הקישור") {
-        setTimeout(() => {
-          btn.disabled = false;
-          btn.textContent = 'שליחת הרשמה ✓';
-          showScreen(7);
-        }, 500);
-        return;
-      }
+      saveLocalBackup(payload);
+
+      const statusEl = document.getElementById('sync-status');
 
       try {
         await fetch(GOOGLE_SCRIPT_URL, {
@@ -410,9 +527,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
+        statusEl.innerHTML = 'הפרטים שלכם נקלטו בהצלחה במאגר של <strong>רגעי זהב</strong>.<br />ניצור איתכם קשר בהקדם ונעדכן על המפגשים הקרובים!';
         showScreen(7);
       } catch (err) {
-        alert('הייתה תקלה קטנה בשליחה, אנא נסו שוב בעוד רגע.');
+        statusEl.innerHTML = 'הפרטים נשמרו לגיבוי מקומי במכשיר, אך הייתה תקלה בשליחה ל-Google Sheets. נסו שוב בעוד רגע.';
+        showScreen(7);
       } finally {
         btn.disabled = false;
         btn.textContent = 'שליחת הרשמה ✓';
@@ -420,7 +539,7 @@
     }
 
     function resetForm() {
-      document.querySelectorAll('input[type="text"], input[type="tel"], input[type="date"]').forEach(el => el.value = '');
+      document.querySelectorAll('input[type="text"], input[type="tel"], input[type="number"], textarea').forEach(el => el.value = '');
       document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
       showScreen(0);
     }
